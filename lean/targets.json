@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020054-9AA4-LvZhangMesh123321S21",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$. Use the common shading $R=\\{0,1,2\\}^2\\cup\\{(3,3)\\}$ for the mesh patterns $q_1=(123,R)$ and $q_2=(321,R)$.\n\nIn a permutation $\\pi\\in S_n$, choose positions $i_1<i_2<i_3$. At any other position $j$, the cell of $(j,\\pi_j)$ has coordinates\n$$\n\\bigl(\\#\\{a\\in\\{1,2,3\\}:i_a<j\\},\\ \\#\\{a\\in\\{1,2,3\\}:\\pi_{i_a}<\\pi_j\\}\\bigr).\n$$\nThe triple is an occurrence of $q_1$ if its values are strictly increasing and every other point has its cell outside $R$. For $q_2$, require strictly decreasing values and the same shading condition.\n\nLet $A(\\pi)$ and $B(\\pi)$ count the occurrences of $q_1$ and $q_2$, respectively. Prove or disprove that for every $n,k,\\ell\\ge 0$,\n$$\n\\#\\{\\pi\\in S_n:A(\\pi)=k,\\ B(\\pi)=\\ell\\}\n=\\#\\{\\pi\\in S_n:A(\\pi)=\\ell,\\ B(\\pi)=k\\}.\n$$",
+          "title": "Joint equidistribution of the mesh patterns 123 and 321 (Lv–Zhang Conjecture 2, S21)",
+          "value": "Joint equidistribution determines whether exchanging the two occurrence counts preserves the size of every class of permutations with prescribed counts."
+        },
+        "zh": {
+          "statement": "设 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列。网格模式 $q_1=(123,R)$ 和 $q_2=(321,R)$ 使用同一着色集合 $R=\\{0,1,2\\}^2\\cup\\{(3,3)\\}$。\n\n在排列 $\\pi\\in S_n$ 中选取位置 $i_1<i_2<i_3$。每个其他位置 $j$ 对应的点 $(j,\\pi_j)$ 所在网格单元的坐标为\n$$\n\\bigl(\\#\\{a\\in\\{1,2,3\\}:i_a<j\\},\\ \\#\\{a\\in\\{1,2,3\\}:\\pi_{i_a}<\\pi_j\\}\\bigr).\n$$\n若所选三个值严格递增，且其他各点所在的单元均在 $R$ 外，则该三元组是 $q_1$ 的一次出现。对 $q_2$，要求三个值严格递减，并满足同样的着色条件。\n\n记 $A(\\pi)$ 和 $B(\\pi)$ 分别为 $q_1$ 和 $q_2$ 的出现次数。证明或否证对所有 $n,k,\\ell\\ge 0$ 都有\n$$\n\\#\\{\\pi\\in S_n:A(\\pi)=k,\\ B(\\pi)=\\ell\\}\n=\\#\\{\\pi\\in S_n:A(\\pi)=\\ell,\\ B(\\pi)=k\\}.\n$$",
+          "title": "网格模式 123 与 321 的联合等分布（Lv–Zhang 猜想 2，S21）",
+          "value": "联合等分布要求交换两种模式的出现次数后，每一对指定次数所对应的排列集合都保持相同的大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shuzhen Lv",
+          "Philip B. Zhang"
+        ],
+        "locator": "arXiv:2501.00357v3, §2.4, Conjecture 2, pair S21, printed p. 9 (PDF page 9).",
+        "path": "README.md",
+        "prior_credit": "Shuzhen Lv and Philip B. Zhang posed joint equidistribution for S21 in Conjecture 2 and proved Wilf-equivalence in Theorem 3. The cited TrureTuring declaration proves the full equality of joint counts.",
+        "revision": "3c7ed951d8bb650fd1273de46ab7776f1b8d1605",
+        "sha256": "e48c3f46983b1243dde9571df7379f10446a734c6137ec8a25c86db127286dbc"
+      },
+      "state": "preparing",
+      "target_digest": "73de2a3ac103ba3599ef7efe774ffe16e6147aa65997584598f2b62cb50d8dc3"
+    }
+  }
 }
