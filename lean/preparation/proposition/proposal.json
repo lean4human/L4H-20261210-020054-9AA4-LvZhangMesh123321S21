@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameters $n$, $k$, and $\\ell$ are nonnegative integers. For $n=0$, $S_0$ consists of the empty permutation.",
+      "id": "permutation-domain-and-empty-case",
+      "lean_fragment": "def lvZhangS21Joint (n k l : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ lvZhangS21Occ true p = k ∧ lvZhangS21Occ false p = l}\n\n/-- Lv and Zhang, Conjecture 2, pair S21, arXiv:2501.00357v3, p. 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k l : ℕ, (lvZhangS21Joint n k l).ncard = (lvZhangS21Joint n l k).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the common shading $R=\\{0,1,2\\}^2\\cup\\{(3,3)\\}$ for the mesh patterns $q_1=(123,R)$ and $q_2=(321,R)$.",
+      "id": "definitions-and-shading",
+      "lean_fragment": "def lvZhangS21Shaded (col row : ℕ) : Prop :=\n  (col ≤ 2 ∧ row ≤ 2) ∨ (col = 3 ∧ row = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a permutation $\\pi\\in S_n$, choose positions $i_1<i_2<i_3$. At any other position $j$, the cell of $(j,\\pi_j)$ has coordinates\n$$\n\\bigl(\\#\\{a\\in\\{1,2,3\\}:i_a<j\\},\\ \\#\\{a\\in\\{1,2,3\\}:\\pi_{i_a}<\\pi_j\\}\\bigr).\n$$\nThe triple is an occurrence of $q_1$ if its values are strictly increasing and every other point has its cell outside $R$. For $q_2$, require strictly decreasing values and the same shading condition.",
+      "id": "occurrence-coordinate-and-order",
+      "lean_fragment": "def lvZhangS21Column (i j k l : ℕ) : ℕ :=\n  (if i < l then 1 else 0) + (if j < l then 1 else 0) + (if k < l then 1 else 0)\n\n/-- Count chosen values strictly below the other value. -/\ndef lvZhangS21Row (a b c x : ℕ) : ℕ :=\n  (if a < x then 1 else 0) + (if b < x then 1 else 0) + (if c < x then 1 else 0)\n\n/-- True selects pattern 123 and false selects pattern 321. -/\ndef lvZhangS21IsOccurrence (inc : Bool) (p : List ℕ) (t : ℕ × ℕ × ℕ) : Prop :=\n  t.1 < t.2.1 ∧ t.2.1 < t.2.2 ∧ t.2.2 < p.length ∧\n    (if inc then p.getD t.1 0 < p.getD t.2.1 0 ∧ p.getD t.2.1 0 < p.getD t.2.2 0\n      else p.getD t.2.2 0 < p.getD t.2.1 0 ∧ p.getD t.2.1 0 < p.getD t.1 0) ∧\n    ∀ l < p.length, l ≠ t.1 → l ≠ t.2.1 → l ≠ t.2.2 →\n      ¬ lvZhangS21Shaded (lvZhangS21Column t.1 t.2.1 t.2.2 l)\n        (lvZhangS21Row (p.getD t.1 0) (p.getD t.2.1 0) (p.getD t.2.2 0) (p.getD l 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(\\pi)$ and $B(\\pi)$ count the occurrences of $q_1$ and $q_2$, respectively.",
+      "id": "occurrence-counts-and-joint-classes",
+      "lean_fragment": "noncomputable def lvZhangS21Occ (inc : Bool) (p : List ℕ) : ℕ :=\n  {t | lvZhangS21IsOccurrence inc p t}.ncard\n\n/-- Permutations of 1 through n with the specified pair of occurrence counts. -/\ndef lvZhangS21Joint (n k l : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ lvZhangS21Occ true p = k ∧ lvZhangS21Occ false p = l}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every $n,k,\\ell\\ge 0$,\n$$\n\\#\\{\\pi\\in S_n:A(\\pi)=k,\\ B(\\pi)=\\ell\\}\n=\\#\\{\\pi\\in S_n:A(\\pi)=\\ell,\\ B(\\pi)=k\\}.\n$$",
+      "id": "joint-count-conclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k l : ℕ, (lvZhangS21Joint n k l).ncard = (lvZhangS21Joint n l k).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c7ed951d8bb650fd1273de46ab7776f1b8d1605",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines valid mesh occurrences by ordered triples, counts both patterns over each permutation, and expresses joint equidistribution as equality of the class sizes after swapping the counts.",
+      "credit": "Shuzhen Lv and Philip B. Zhang posed Conjecture 2 pair S21 in arXiv:2501.00357v3. The cited TrureTuring theorem is a separate formal proof of the fixed target.",
+      "motivation": "The source asks whether the two shaded mesh-pattern occurrence counts have a symmetric joint distribution at every permutation length and every pair of prescribed counts.",
+      "statement": "Let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$. Use the common shading $R=\\{0,1,2\\}^2\\cup\\{(3,3)\\}$ for the mesh patterns $q_1=(123,R)$ and $q_2=(321,R)$.\n\nIn a permutation $\\pi\\in S_n$, choose positions $i_1<i_2<i_3$. At any other position $j$, the cell of $(j,\\pi_j)$ has coordinates\n$$\n\\bigl(\\#\\{a\\in\\{1,2,3\\}:i_a<j\\},\\ \\#\\{a\\in\\{1,2,3\\}:\\pi_{i_a}<\\pi_j\\}\\bigr).\n$$\nThe triple is an occurrence of $q_1$ if its values are strictly increasing and every other point has its cell outside $R$. For $q_2$, require strictly decreasing values and the same shading condition.\n\nLet $A(\\pi)$ and $B(\\pi)$ count the occurrences of $q_1$ and $q_2$, respectively. Prove or disprove that for every $n,k,\\ell\\ge 0$,\n$$\n\\#\\{\\pi\\in S_n:A(\\pi)=k,\\ B(\\pi)=\\ell\\}\n=\\#\\{\\pi\\in S_n:A(\\pi)=\\ell,\\ B(\\pi)=k\\}.\n$$",
+      "title": "Joint equidistribution of the mesh patterns 123 and 321 (Lv–Zhang Conjecture 2, S21)"
+    },
+    "zh": {
+      "contribution": "形式化用有序位置三元组定义网格模式的出现，统计每个排列中两种模式的出现次数，并用交换次数后的两个排列类基数相等表述联合等分布。",
+      "credit": "Shuzhen Lv 与 Philip B. Zhang 在 arXiv:2501.00357v3 猜想 2 的 S21 对中提出该问题。引用的 TrureTuring 定理是对固定目标的独立形式化证明。",
+      "motivation": "原文询问两种带共同着色的网格模式出现次数是否在每个排列长度及每对指定次数下具有对称的联合分布。",
+      "statement": "设 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列。网格模式 $q_1=(123,R)$ 和 $q_2=(321,R)$ 使用同一着色集合 $R=\\{0,1,2\\}^2\\cup\\{(3,3)\\}$。\n\n在排列 $\\pi\\in S_n$ 中选取位置 $i_1<i_2<i_3$。每个其他位置 $j$ 对应的点 $(j,\\pi_j)$ 所在网格单元的坐标为\n$$\n\\bigl(\\#\\{a\\in\\{1,2,3\\}:i_a<j\\},\\ \\#\\{a\\in\\{1,2,3\\}:\\pi_{i_a}<\\pi_j\\}\\bigr).\n$$\n若所选三个值严格递增，且其他各点所在的单元均在 $R$ 外，则该三元组是 $q_1$ 的一次出现。对 $q_2$，要求三个值严格递减，并满足同样的着色条件。\n\n记 $A(\\pi)$ 和 $B(\\pi)$ 分别为 $q_1$ 和 $q_2$ 的出现次数。证明或否证对所有 $n,k,\\ell\\ge 0$ 都有\n$$\n\\#\\{\\pi\\in S_n:A(\\pi)=k,\\ B(\\pi)=\\ell\\}\n=\\#\\{\\pi\\in S_n:A(\\pi)=\\ell,\\ B(\\pi)=k\\}.\n$$",
+      "title": "网格模式 123 与 321 的联合等分布（Lv–Zhang 猜想 2，S21）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020054-9AA4-LvZhangMesh123321S21",
+  "review_scope": {
+    "boundary_cases": "The assumptions explicitly include nonnegative n,k,l and define S_0 as the singleton empty permutation. Lean's natural-number quantifiers and range' representation include this boundary case.",
+    "correspondence": {
+      "conclusion": "The required conclusion is equality of the cardinalities of permutations with occurrence counts (k,l) and (l,k), preserving the direction of the source equality.",
+      "correspondence": "The bilingual decoded statements, frozen README, publication request, and Target.lean agree on S21, the shading, the coordinate formula, strict order conditions, and the swapped-count equality.",
+      "definitions": "The source counts columns by selected positions strictly left of j and rows by selected values strictly below pi_j. Lean uses the same three strict comparisons and the same shaded-cell predicate.",
+      "hypotheses": "The selected indices satisfy i1<i2<i3, the permutation is over {1,...,n}, and n,k,l are universally quantified nonnegative integers with the empty case S_0 specified.",
+      "reviewer": "site-review-3T48_cM2UfPOOHZxQcreUDp695dZKyTr7NOOONUS0AE",
+      "scope": "S22 is recorded as an equivalent related clause, while the archive's avoidance-number and full-distribution formula questions remain separate open subquestions without claims in this target.",
+      "source_statement": "The paper's S21 clause is the joint equidistribution equality for q1=(123,R) and q2=(321,R), with R={0,1,2}^2 union {(3,3)} and occurrence counts exchanged."
+    },
+    "dependencies": "The source cites arXiv:2501.00357v3 section 2.4 Conjecture 2 pair S21 and its definitions in section 1. The proof submission cites the pinned TrureTuring declaration separately.",
+    "domains": "The source domain is S_n, the permutations of 1 through n. Lean encodes this with List.Perm (List.range' 1 n), and all occurrence indices are bounded by the list length.",
+    "nonvacuity": "At n=3 permutations 123 and 321 realize the distinct classes (1,0) and (0,1). The equality compares the class sizes and also covers every larger length.",
+    "preparer": "site-publication-3c7ed951d8bb650fd1273de46ab7776f1b8d1605",
+    "reviewer": "site-review-3T48_cM2UfPOOHZxQcreUDp695dZKyTr7NOOONUS0AE",
+    "source_sha256": "e48c3f46983b1243dde9571df7379f10446a734c6137ec8a25c86db127286dbc",
+    "target_digest": "73de2a3ac103ba3599ef7efe774ffe16e6147aa65997584598f2b62cb50d8dc3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shuzhen Lv",
+      "Philip B. Zhang"
+    ],
+    "locator": "arXiv:2501.00357v3, §2.4, Conjecture 2, pair S21, printed p. 9 (PDF page 9).",
+    "path": "README.md",
+    "prior_credit": "Shuzhen Lv and Philip B. Zhang posed joint equidistribution for S21 in Conjecture 2 and proved Wilf-equivalence in Theorem 3. The cited TrureTuring declaration proves the full equality of joint counts.",
+    "revision": "3c7ed951d8bb650fd1273de46ab7776f1b8d1605",
+    "sha256": "e48c3f46983b1243dde9571df7379f10446a734c6137ec8a25c86db127286dbc"
+  },
+  "source_digest": "e48c3f46983b1243dde9571df7379f10446a734c6137ec8a25c86db127286dbc",
+  "sources": {
+    "README.md": {
+      "sha256": "e48c3f46983b1243dde9571df7379f10446a734c6137ec8a25c86db127286dbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\n\n/-- S21 shades the lower left 3 by 3 block and cell (3, 3). -/\ndef lvZhangS21Shaded (col row : ℕ) : Prop :=\n  (col ≤ 2 ∧ row ≤ 2) ∨ (col = 3 ∧ row = 3)\n\n/-- Count chosen positions strictly to the left of the other position. -/\ndef lvZhangS21Column (i j k l : ℕ) : ℕ :=\n  (if i < l then 1 else 0) + (if j < l then 1 else 0) + (if k < l then 1 else 0)\n\n/-- Count chosen values strictly below the other value. -/\ndef lvZhangS21Row (a b c x : ℕ) : ℕ :=\n  (if a < x then 1 else 0) + (if b < x then 1 else 0) + (if c < x then 1 else 0)\n\n/-- True selects pattern 123 and false selects pattern 321. -/\ndef lvZhangS21IsOccurrence (inc : Bool) (p : List ℕ) (t : ℕ × ℕ × ℕ) : Prop :=\n  t.1 < t.2.1 ∧ t.2.1 < t.2.2 ∧ t.2.2 < p.length ∧\n    (if inc then p.getD t.1 0 < p.getD t.2.1 0 ∧ p.getD t.2.1 0 < p.getD t.2.2 0\n      else p.getD t.2.2 0 < p.getD t.2.1 0 ∧ p.getD t.2.1 0 < p.getD t.1 0) ∧\n    ∀ l < p.length, l ≠ t.1 → l ≠ t.2.1 → l ≠ t.2.2 →\n      ¬ lvZhangS21Shaded (lvZhangS21Column t.1 t.2.1 t.2.2 l)\n        (lvZhangS21Row (p.getD t.1 0) (p.getD t.2.1 0) (p.getD t.2.2 0) (p.getD l 0))\n\n/-- Count triples realizing the given mesh pattern. -/\nnoncomputable def lvZhangS21Occ (inc : Bool) (p : List ℕ) : ℕ :=\n  {t | lvZhangS21IsOccurrence inc p t}.ncard\n\n/-- Permutations of 1 through n with the specified pair of occurrence counts. -/\ndef lvZhangS21Joint (n k l : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ lvZhangS21Occ true p = k ∧ lvZhangS21Occ false p = l}\n\n/-- Lv and Zhang, Conjecture 2, pair S21, arXiv:2501.00357v3, p. 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k l : ℕ, (lvZhangS21Joint n k l).ncard = (lvZhangS21Joint n l k).ncard\n",
+    "state": "preparing",
+    "target_digest": "73de2a3ac103ba3599ef7efe774ffe16e6147aa65997584598f2b62cb50d8dc3"
+  },
+  "target_id": "proposition"
+}

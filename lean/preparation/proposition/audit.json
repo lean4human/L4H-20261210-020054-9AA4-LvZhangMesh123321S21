@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero the reference range is empty, and the strict order on three indices rules out all triples at every length below three.",
+      "clause": "permutation-domain-and-empty-case",
+      "conclusion": "At n=0 the only list is empty, with zero occurrences of either pattern. Its joint class has counts (0,0) and all other count classes are empty.",
+      "definitions": "List.Perm (List.range' 1 n) identifies exactly the lists obtained by rearranging 1 through n. Each one-line permutation is represented by one list.",
+      "dependencies": "The list permutation relation, the consecutive range starting at one, and the natural-number quantifiers provide the permutation domain.",
+      "hypotheses": "The permutation condition enforces length n and distinct values between one and n. The parameters n, k and l may each be zero.",
+      "nonvacuity": "The increasing list of 1 through n always belongs to the permutation domain. This includes the empty list at length zero.",
+      "quantifiers": "Every n is a natural length, and the target universally quantifies that length together with both natural occurrence counts.",
+      "scope_and_credit": "Section 1 defines the permutation domain. The frozen assumptions make the empty permutation convention explicit and Lean includes that case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural coordinates outside the nine-cell block and isolated cell are unshaded. No special n-dependent exception is introduced by the Lean predicate.",
+      "clause": "definitions-and-shading",
+      "conclusion": "The conclusion of this clause is the common shading predicate used by both occurrences. Its orientation is lower-left block plus the isolated (3,3) cell, as stated in the source and README.",
+      "definitions": "The source shading is the nine pairs with both coordinates in {0,1,2}, together with (3,3). Lean tests this by conjoining the two coordinate bounds or the two coordinate equalities.",
+      "dependencies": "Section 1 defines the planar grid convention. Table 1 and Conjecture 2 supply the cells for S21, and both occurrence branches use the same shading predicate.",
+      "hypotheses": "The pattern names q1 and q2 are paired with the same R. The target's shaded predicate takes natural column and row coordinates, matching the mesh-cell coordinate domain.",
+      "nonvacuity": "The predicate has concrete members such as (0,0) and (3,3), while a point at (0,3) is unshaded, so the definition distinguishes shaded and unshaded cells.",
+      "quantifiers": "This clause defines a fixed shading set and two fixed mesh patterns, with no hidden existential or universal quantifier beyond membership in the displayed set.",
+      "scope_and_credit": "The S21 diagrams in Table 1 and Conjecture 2 fix the common shading. Lv and Zhang posed the conjecture, and the fixed TrureTuring theorem supplies a separate formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal position l is restricted by l<p.length and explicitly excludes all three selected indices, matching the phrase every other position. Invalid indices fail the strict index conjuncts.",
+      "clause": "occurrence-coordinate-and-order",
+      "conclusion": "An occurrence is accepted only when every other in-range position has an unshaded cell. This preserves the source direction that shaded cells are forbidden.",
+      "definitions": "The column and row functions sum three strict comparisons each. Subtracting one from the source position indices preserves every column comparison. The values stay one-based, so their row comparisons are identical.",
+      "dependencies": "The occurrence rule feeds lvZhangS21Occ, which takes Set.ncard over triples. It uses the shading predicate and both coordinate functions already fixed in the target.",
+      "hypotheses": "The target requires the three indices to be strictly increasing and inside the permutation. The Boolean branch requires increasing selected values for q1 and decreasing values for q2.",
+      "nonvacuity": "At n=3 the sole triple is an occurrence of q1 in 123 and of q2 in 321. The condition on other points holds because the triple uses every position.",
+      "quantifiers": "For every selected triple i1<i2<i3 and every other position j, the source assigns the displayed pair of cardinalities and requires the corresponding cell to avoid R.",
+      "scope_and_credit": "The paper supplies the occurrence definition and order types. The Lean names are a faithful encoding, while the later theorem and upstream declaration provide proof credit rather than changing the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The occurrence count is zero when the qualifying triple set is empty. A joint class with an unattainable prescribed count also has cardinality zero.",
+      "clause": "occurrence-counts-and-joint-classes",
+      "conclusion": "A counts occurrences of q1 in the true branch and B counts occurrences of q2 in the false branch. Their values equal k and l in that order.",
+      "definitions": "Set.ncard counts the qualifying triples for each Boolean branch. The joint class selects lists satisfying both prescribed occurrence counts.",
+      "dependencies": "The counts reuse the bounded occurrence predicate and the joint classes use the permutation domain of the preceding clauses.",
+      "hypotheses": "Every triple coordinate is bounded by the list length, and every joint class is contained in the permutations of one fixed finite list. Both cardinalities count finite sets.",
+      "nonvacuity": "At length three, 123 realizes (1,0), 321 realizes (0,1), and the other four permutations realize (0,0).",
+      "quantifiers": "For each permutation and each pattern type, the count covers every triple satisfying the occurrence predicate once.",
+      "scope_and_credit": "Section 1 defines T(n,k,l) using both occurrence counts. The target compares these joint classes. The archive separately asks for their explicit sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural-number formulation includes n=0 and all zero-count cases. The README explicitly identifies S_0 with the empty permutation, and no positive-length assumption is added.",
+      "clause": "joint-count-conclusion",
+      "conclusion": "Both sides are cardinalities of the same permutation universe with k and l exchanged between the two occurrence-count coordinates. Lean's ncard equality preserves this direction exactly.",
+      "definitions": "A and B are represented by lvZhangS21Occ true and false inside lvZhangS21Joint, with permutations restricted by List.Perm to the range 1 through n.",
+      "dependencies": "The conclusion depends on lvZhangS21Joint, lvZhangS21Occ, and the preceding occurrence definitions. It is the proposition proved by the pinned upstream result declaration.",
+      "hypotheses": "The only assumptions are the natural-number parameters and the preceding occurrence definitions. The equality is stated for all count pairs, including unequal counts and zero counts.",
+      "nonvacuity": "At n=3 permutations 123 and 321 realize the distinct classes (1,0) and (0,1). The equality compares the class sizes and also covers every larger length.",
+      "quantifiers": "The frozen README quantifies over all nonnegative n,k,l. Section 1 defines joint counts at each length and count pair, and Lean uses three universal natural-number binders.",
+      "scope_and_credit": "The source authors receive conjecture credit. TrureTuring revision 127a4c4469f9961df7d842b65d95551a569210a7 supplies MeshPatternS21.result, and Solution.lean cites that declaration without altering the target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b1b1638fd8258aecc44b47acb33b9f88aa43856e19a810f2aed2294edf4eeba",
+  "repository": "lean4human/L4H-20261210-020054-9AA4-LvZhangMesh123321S21",
+  "reviewer_operation": "site-review-3T48_cM2UfPOOHZxQcreUDp695dZKyTr7NOOONUS0AE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the permutation domain and empty case, the shared shading and classical patterns, the cell coordinates and occurrence rule, both occurrence counts and joint classes, and the equality after exchanging the two counts for every natural length and count pair. Section 1 and Conjecture 2 in section 2.4 supply the S21 scope, and both decoded translations express that same property.",
+  "source_digest": "e48c3f46983b1243dde9571df7379f10446a734c6137ec8a25c86db127286dbc",
+  "target_id": "proposition"
+}
