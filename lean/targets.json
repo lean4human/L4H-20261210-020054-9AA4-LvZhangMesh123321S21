@@ -24,6 +24,30 @@
           "value": "联合等分布要求交换两种模式的出现次数后，每一对指定次数所对应的排列集合都保持相同的大小。"
         }
       },
+      "review": {
+        "boundary_cases": "The assumptions explicitly include nonnegative n,k,l and define S_0 as the singleton empty permutation. Lean's natural-number quantifiers and range' representation include this boundary case.",
+        "correspondence": {
+          "conclusion": "The required conclusion is equality of the cardinalities of permutations with occurrence counts (k,l) and (l,k), preserving the direction of the source equality.",
+          "correspondence": "The bilingual decoded statements, frozen README, publication request, and Target.lean agree on S21, the shading, the coordinate formula, strict order conditions, and the swapped-count equality.",
+          "definitions": "The source counts columns by selected positions strictly left of j and rows by selected values strictly below pi_j. Lean uses the same three strict comparisons and the same shaded-cell predicate.",
+          "hypotheses": "The selected indices satisfy i1<i2<i3, the permutation is over {1,...,n}, and n,k,l are universally quantified nonnegative integers with the empty case S_0 specified.",
+          "reviewer": "site-review-3T48_cM2UfPOOHZxQcreUDp695dZKyTr7NOOONUS0AE",
+          "scope": "S22 is recorded as an equivalent related clause, while the archive's avoidance-number and full-distribution formula questions remain separate open subquestions without claims in this target.",
+          "source_statement": "The paper's S21 clause is the joint equidistribution equality for q1=(123,R) and q2=(321,R), with R={0,1,2}^2 union {(3,3)} and occurrence counts exchanged."
+        },
+        "dependencies": "The source cites arXiv:2501.00357v3 section 2.4 Conjecture 2 pair S21 and its definitions in section 1. The proof submission cites the pinned TrureTuring declaration separately.",
+        "domains": "The source domain is S_n, the permutations of 1 through n. Lean encodes this with List.Perm (List.range' 1 n), and all occurrence indices are bounded by the list length.",
+        "evidence": {
+          "audit_sha256": "6964da7a9cc8e1af82fee6ba2575ed5d7a82a64ba978dd74bde13b8081c5d992",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b1b1638fd8258aecc44b47acb33b9f88aa43856e19a810f2aed2294edf4eeba"
+        },
+        "nonvacuity": "At n=3 permutations 123 and 321 realize the distinct classes (1,0) and (0,1). The equality compares the class sizes and also covers every larger length.",
+        "preparer": "site-publication-3c7ed951d8bb650fd1273de46ab7776f1b8d1605",
+        "reviewer": "site-review-3T48_cM2UfPOOHZxQcreUDp695dZKyTr7NOOONUS0AE",
+        "source_sha256": "e48c3f46983b1243dde9571df7379f10446a734c6137ec8a25c86db127286dbc",
+        "target_digest": "73de2a3ac103ba3599ef7efe774ffe16e6147aa65997584598f2b62cb50d8dc3"
+      },
       "source": {
         "authors": [
           "Shuzhen Lv",
@@ -35,7 +59,7 @@
         "revision": "3c7ed951d8bb650fd1273de46ab7776f1b8d1605",
         "sha256": "e48c3f46983b1243dde9571df7379f10446a734c6137ec8a25c86db127286dbc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73de2a3ac103ba3599ef7efe774ffe16e6147aa65997584598f2b62cb50d8dc3"
     }
   }
